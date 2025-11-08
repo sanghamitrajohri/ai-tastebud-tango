@@ -15,6 +15,7 @@ interface Restaurant {
 
 export default function Index() {
   const [query, setQuery] = useState("");
+  const [distance, setDistance] = useState([5000]); // Default 5km in meters
   const [results, setResults] = useState<Restaurant[]>([]);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
@@ -40,6 +41,7 @@ export default function Index() {
           query,
           lat: position.coords.latitude,
           lng: position.coords.longitude,
+          radius: distance[0],
         },
       });
 
@@ -98,6 +100,8 @@ export default function Index() {
         <SearchBar
           query={query}
           onQueryChange={setQuery}
+          distance={distance}
+          onDistanceChange={setDistance}
           onSearch={handleSearch}
           loading={loading}
         />

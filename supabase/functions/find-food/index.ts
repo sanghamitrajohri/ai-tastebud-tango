@@ -11,8 +11,7 @@ serve(async (req) => {
   }
 
   try {
-    const { query, lat, lng } = await req.json();
-    const radius = 3000; // in meters (~2 miles)
+    const { query, lat, lng, radius = 5000 } = await req.json();
 
     const GOOGLE_API_KEY = Deno.env.get('GOOGLE_API_KEY');
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');

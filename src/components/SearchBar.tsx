@@ -1,15 +1,18 @@
 import { Search } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import { Slider } from "./ui/slider";
 
 interface SearchBarProps {
   query: string;
   onQueryChange: (query: string) => void;
+  distance: number[];
+  onDistanceChange: (value: number[]) => void;
   onSearch: () => void;
   loading: boolean;
 }
 
-export default function SearchBar({ query, onQueryChange, onSearch, loading }: SearchBarProps) {
+export default function SearchBar({ query, onQueryChange, distance, onDistanceChange, onSearch, loading }: SearchBarProps) {
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && query && !loading) {
       onSearch();
@@ -17,27 +20,50 @@ export default function SearchBar({ query, onQueryChange, onSearch, loading }: S
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto mb-8">
-      <div className="relative flex gap-2">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input
-            className="pl-10 h-12 text-base border-2 focus-visible:ring-primary"
-            placeholder="What are you craving? (e.g., Idly, Pizza, Sushi...)"
-            value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
-            onKeyPress={handleKeyPress}
-            disabled={loading}
-          />
-        </div>
+    <div className="max-w-2xl mx-auto mb-12 space-y-6">
+      <div className="flex gap-3">
+        <Input
+          type="text"
+          placeholder="What are you craving? (e.g., pizza, sushi, tacos)"
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
+          onKeyDown={handleKeyPress}
+          className="flex-1 h-12 text-base"
+          disabled={loading}
+        />
         <Button
           onClick={onSearch}
-          disabled={!query || loading}
-          className="h-12 px-6 bg-gradient-hero hover:opacity-90 transition-opacity"
+          disabled={loading || !query.trim()}
           size="lg"
+          className="h-12 px-8"
         >
-          {loading ? "Searching..." : "Find Food"}
+          <Search className="h-5 w-5 mr-2" />
+          Find Food
         </Button>
+      </div>
+      
+      <div className="bg-card rounded-lg p-4 shadow-card">
+        <div className="flex items-center justify-between mb-3">
+          <label className="text-sm font-medium text-foreground">
+            Search Radius
+          </label>
+          <span className="text-sm text-muted-foreground">
+            {distance[0] >= 1000 ? `${(distance[0] / 1000).toFixed(1)} km` : `${distance[0]} m`}
+          </span>
+        </div>
+        <Slider
+          value={distance}
+          onValueChange={onDistanceChange}
+          min={500}
+          max={25000}
+          step={500}
+          className="w-full"
+          disabled={loading}
+        />
+        <div className="flex justify-between text-xs text-muted-foreground mt-2">
+          <span>0.5 km</span>
+          <span>25 km</span>
+        </div>
       </div>
     </div>
   );

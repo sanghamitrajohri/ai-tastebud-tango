@@ -1,1 +1,4 @@
 project_id = "vaqtpbymczskgdmlrrst"
+
+[functions.find-food]
+verify_jwt = false

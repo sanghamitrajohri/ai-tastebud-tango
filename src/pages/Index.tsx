@@ -43,7 +43,17 @@ export default function Index() {
         },
       });
 
-      if (error) throw error;
+      if (error) {
+        // Handle "no restaurants found" gracefully
+        if (error.message?.includes("No restaurants found nearby")) {
+          toast({
+            title: "No results found",
+            description: `Couldn't find restaurants serving ${query} nearby. Try a different search or broader term.`,
+          });
+          return;
+        }
+        throw error;
+      }
 
       if (data && Array.isArray(data)) {
         setResults(data);
